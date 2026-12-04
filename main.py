@@ -2,6 +2,7 @@ import os
 import sys
 from PyQt6.QtWidgets import QApplication
 from ui.main_window import MusicalTrainerWindow
+from core.updater import schedule_update_check
 
 
 def main() -> None:
@@ -13,6 +14,7 @@ def main() -> None:
     app = QApplication(sys.argv)
     window = MusicalTrainerWindow(lang=lang)
     window.show()
+    schedule_update_check(window)
     sys.exit(app.exec())
 
 
